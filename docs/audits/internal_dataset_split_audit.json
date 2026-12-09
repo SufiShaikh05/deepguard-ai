@@ -1,0 +1,69 @@
+{
+  "audit": "DeepGuard AI internal dataset split audit",
+  "audit_type": "independent reconstruction from processed folders",
+  "metadata_file": "metadata.csv",
+  "metadata_sha256": "e6f9bebb6f668e9fdd8958273e0c0308faab63b9c49781a5f82923cacf671b2d",
+  "metadata_rows": 5352,
+  "metadata_columns": [
+    "id",
+    "fake_file",
+    "real_file",
+    "method",
+    "source_identity",
+    "target_face",
+    "label_fake",
+    "label_real"
+  ],
+  "methods": {
+    "inswapper_128": 5352
+  },
+  "fake_labels": {
+    "1": 5352
+  },
+  "real_labels": {
+    "0": 5352
+  },
+  "processed_data": {
+    "mapped_pairs": 5352,
+    "missing_pairs": 0,
+    "partial_pairs": 0,
+    "ambiguous_pairs": 0,
+    "pairs_per_split": {
+      "train": 3746,
+      "val": 803,
+      "test": 803
+    }
+  },
+  "identity_graph": {
+    "identity_nodes": 10478,
+    "connected_components": 5126,
+    "components_per_split": {
+      "train": 3588,
+      "val": 770,
+      "test": 768
+    },
+    "cross_split_components": {},
+    "invalid_identity_rows": []
+  },
+  "checks": {
+    "metadata_rows_5352": true,
+    "unique_record_ids": true,
+    "unique_fake_filenames": true,
+    "unique_real_filenames": true,
+    "all_pairs_mapped_exactly_once": true,
+    "no_missing_or_incomplete_pairs": true,
+    "no_ambiguous_pairs": true,
+    "expected_pair_counts": true,
+    "no_cross_split_identity_components": true,
+    "no_missing_identity_values": true,
+    "expected_total_components": true,
+    "expected_component_counts": true
+  },
+  "all_checks_passed": true,
+  "limitations": [
+    "Identity connectivity uses source_identity and target_face as graph nodes.",
+    "Split membership is reconstructed from the existing processed folders.",
+    "The original split manifest was not recovered for direct byte-for-byte comparison.",
+    "This audit does not establish generalization to other datasets or manipulation methods."
+  ]
+}
