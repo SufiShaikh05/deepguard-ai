@@ -1,0 +1,36 @@
+{
+  "name": "m1_frozen_baseline",
+  "seed": 20260920,
+  "expected": {
+    "metadata_sha256": "e6f9bebb6f668e9fdd8958273e0c0308faab63b9c49781a5f82923cacf671b2d",
+    "split_manifest_sha256": "0555b67a0f28e3582d4546cce1a95df7bb1e88e1063566bd48bfac1c61a9c191",
+    "checkpoint_sha256": "ac9a023ebf6daaffbb4dc7f1d678f2b4a4dfd05b0553c2b202e18cecf9ae0038",
+    "onnx_sha256": "dc8e1f37d0ea090a5513abcf86c1170788da8d0395076540397d7db1a6298dfd",
+    "metadata_rows": 5352,
+    "method": "inswapper_128",
+    "split_seed": 20260920,
+    "pairs": {"train": 3746, "val": 803, "test": 803},
+    "components": {"train": 3588, "val": 770, "test": 768},
+    "total_components": 5126
+  },
+  "conditions": [
+    {"name": "original", "type": "none"},
+    {"name": "jpeg_q50", "type": "jpeg", "value": 50},
+    {"name": "downscale_0.90_restore", "type": "downscale", "value": 0.90},
+    {"name": "downscale_0.75_restore", "type": "downscale", "value": 0.75},
+    {"name": "gaussian_blur_r1", "type": "blur", "value": 1.0}
+  ],
+  "duplicates": {"phash_candidate_max_distance": 8, "strong_max_distance": 4, "strong_min_correlation": 0.98},
+  "bootstrap_resamples": 2000,
+  "onnx_max_logit_difference": 0.0001,
+  "parity_images_per_class": 16,
+  "metric_bootstrap_resamples": 1000,
+  "historical_reference": {
+    "note": "Previously reported internal-validation baseline values. Compared, never enforced.",
+    "original": {"accuracy": 0.9988, "false_positive_rate": 0.0},
+    "jpeg_q50": {"accuracy": 0.827, "false_positive_rate": 0.346},
+    "downscale_0.90_restore": {"accuracy": 0.795, "false_positive_rate": 0.41},
+    "downscale_0.75_restore": {"accuracy": 0.513, "false_positive_rate": 0.974},
+    "gaussian_blur_r1": {"accuracy": 0.500, "false_positive_rate": 1.0}
+  }
+}
